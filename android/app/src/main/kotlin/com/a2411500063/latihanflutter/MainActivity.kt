@@ -1,4 +1,4 @@
-package com.example.latihan_flutter_android
+package com.a2411500063.latihanflutter
 
 import android.content.Context
 import android.content.ContextWrapper
@@ -13,6 +13,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity: FlutterActivity() {
+    // Nama channel harus sama persis dengan yang di Flutter
     private val CHANNEL = "com.example.app/battery"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -30,7 +31,9 @@ class MainActivity: FlutterActivity() {
                         }
                     }
                     "showToast" -> {
-                        val message = call.argument<String>("message") ?: "Halo dari Native Android!"                        
+                        // Mengambil argumen 'message' yang dikirim dari Flutter
+                        val message = call.argument<String>("message") ?: "Halo dari Native Android!"
+                        // Latihan: argumen 'isLong' menentukan durasi Toast
                         val isLong = call.argument<Boolean>("isLong") ?: false
                         val duration = if (isLong) Toast.LENGTH_LONG else Toast.LENGTH_SHORT
                         Toast.makeText(applicationContext, message, duration).show()
