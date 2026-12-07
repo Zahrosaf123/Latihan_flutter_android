@@ -66,6 +66,43 @@ class _PlatformChannelPageState extends State<PlatformChannelPage> {
     }
   }
 
+  // Latihan Pertemuan 11: menampilkan identitas pembuat (About)
+  Future<void> _showAbout() async {
+    // Toast native berisi NIM dan nama
+    try {
+      await platform.invokeMethod('showToast', {
+        'message': 'Zahro Safitri - 2411500063',
+        'isLong': true,
+      });
+    } on PlatformException catch (e) {
+      debugPrint("Gagal menampilkan Toast: ${e.message}");
+    }
+
+    if (!mounted) return;
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Tentang Aplikasi'),
+        content: const Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Nama: Zahro Safitri'),
+            Text('NIM: 2411500063'),
+            Text('Kelas: TA5J'),
+            Text('Versi: 1.0.1+2'),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Tutup'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _toastController.dispose();
@@ -76,8 +113,15 @@ class _PlatformChannelPageState extends State<PlatformChannelPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Pertemuan 10: Platform Channel'),
+        title: const Text('Pertemuan 11: Deploy'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'Tentang',
+            onPressed: _showAbout,
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20.0),
